@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "math-quote",
+  "version": "0.1.0",
+  "description": "Accurate numbered-list LaTeX quoting, docked Shadow DOM KaTeX preview, and user bubble math rendering for Gemini Web.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://gemini.google.com/*"],
+  "action": {
+    "default_title": "math-quote",
+    "default_popup": "popup/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/katex/fonts/*.woff2"],
+      "matches": ["https://gemini.google.com/*"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "math-quote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight Chrome/Edge MV3 extension for accurate numbered-list math quoting, docked Shadow DOM KaTeX preview, and user bubble math rendering on Gemini Web.",
+  "type": "module",
+  "scripts": {
+    "build:content": "vite build --mode content",
+    "build:popup": "vite build --mode popup",
+    "build": "pnpm run build:content && pnpm run build:popup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
