@@ -23,16 +23,16 @@
 
 **Goal**: Implement and exhaustively unit-test the pure TypeScript core engine (`src/core/`) with zero Chrome API coupling.
 
-- [ ] Delegate core implementation & unit tests to Codex CLI (`collab/01-m1-core-task.md`):
+- [x] Delegate core implementation & unit tests to Codex CLI (`collab/01-m1-core-task.md`):
   - `src/core/math-extractor.ts`: `[data-math]` + `annotation[encoding="application/x-tex"]` extraction, atomic math boundary handling, zero `.katex-mathml` / `.katex-html` duplication.
   - `src/core/list-numbering.ts`: `<ol>` ordinal calculation (`start`, `value`, `reversed`, nested `<ol>`/`<ul>`).
   - `src/core/range-extractor.ts`: DOM `Range` clipping + original list number restoration + clean `$...$` / `$$...$$` assembly.
   - `src/core/latex-parser.ts`: Robust LaTeX segment tokenizer (inline `$...$` / `\(...\)`, block `$$...$$` / `\[...\]`, code-span/code-block exclusion, currency/escaped `\$` handling).
   - `src/core/katex-renderer.ts`: Trusted-Types-safe `katex.render` wrapper producing pure DOM trees.
-- [ ] Build fixed regression fixtures (`tests/fixtures/`):
+- [x] Build fixed regression fixtures (`tests/fixtures/`):
   - DTFT forward & inverse transform (`1.` / `2.` with inline + display math).
   - FFT algorithm steps & properties (`1.` / `2.` / `3.` with nested lists and `<ol start>`).
-- [ ] Independent Gemini verification: inspect `git diff`, run `pnpm test`, `pnpm typecheck`, Biome check, audit zero `innerHTML` usage, then `git commit`.
+- [x] Independent Gemini verification: inspect `git diff`, run `pnpm test`, `pnpm typecheck`, Biome check, audit zero `innerHTML` usage, then `git commit`.
 
 ---
 
