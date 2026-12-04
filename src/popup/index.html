@@ -11,8 +11,40 @@
       <header class="popup-header">
         <h1>math-quote</h1>
         <span class="version">v0.1.0</span>
+        <p>Gemini 数学引用与公式预览</p>
       </header>
-      <p id="status" class="status">Scaffold ready (Milestone 0).</p>
+      <form id="settings" aria-label="功能设置">
+        <label class="setting">
+          <span>选区浮钮「引用到输入框」</span>
+          <input type="checkbox" name="enableQuoteButton" disabled />
+        </label>
+        <label class="setting">
+          <span><kbd>Ctrl+C</kbd> 复制自动修正编号与公式</span>
+          <input type="checkbox" name="enableCopyFix" disabled />
+        </label>
+        <label class="setting">
+          <span>发送栏贴边 KaTeX 实时预览条</span>
+          <input type="checkbox" name="enablePreviewBar" disabled />
+        </label>
+        <div class="setting">
+          <div>
+            <label for="bubble-render">用户提问气泡 KaTeX 渲染</label>
+            <p id="voyager-note">已由 Voyager 渲染的气泡将自动跳过</p>
+          </div>
+          <input
+            id="bubble-render"
+            type="checkbox"
+            name="enableUserBubbleRender"
+            aria-describedby="voyager-note"
+            disabled
+          />
+        </div>
+        <label class="setting">
+          <span>引用插入为 Markdown 引用块 <code>&gt;</code></span>
+          <input type="checkbox" name="quoteAsBlockquote" disabled />
+        </label>
+      </form>
+      <p id="status" role="status" hidden></p>
     </main>
     <script type="module" src="./popup.ts"></script>
   </body>

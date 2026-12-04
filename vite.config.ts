@@ -2,6 +2,26 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync } from "node:f
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
+function chromeUtf8SafePlugin(): Plugin {
+  // Chromium's base::IsStringUTF8() rejects Unicode non-characters (U+FDD0-U+FDEF, U+FFFE, U+FFFF)
+  // in extension content scripts when minifiers unescape regex ranges like \uffff in KaTeX.
+  const NON_CHARACTERS = /[\uFDD0-\uFDEF\uFFFE\uFFFF]/g;
+  return {
+    name: "math-quote-chrome-utf8-safe",
+    enforce: "post",
+    generateBundle(_options, bundle) {
+      for (const output of Object.values(bundle)) {
+        if (output.type === "chunk" && NON_CHARACTERS.test(output.code)) {
+          output.code = output.code.replace(
+            NON_CHARACTERS,
+            (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, "0")}`,
+          );
+        }
+      }
+    },
+  };
+}
+
 function copyExtensionAssetsPlugin(rootDir: string): Plugin {
   return {
     name: "math-quote-copy-extension-assets",
@@ -51,7 +71,7 @@ export default defineConfig(({ mode }) => {
 
   // Default / content mode: self-contained IIFE content script + extension assets
   return {
-    plugins: [copyExtensionAssetsPlugin(rootDir)],
+    plugins: [chromeUtf8SafePlugin(), copyExtensionAssetsPlugin(rootDir)],
     build: {
       outDir: resolve(rootDir, "dist"),
       emptyOutDir: true,

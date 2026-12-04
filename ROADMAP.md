@@ -40,18 +40,18 @@
 
 **Goal**: Wire the core engine into a complete Chrome/Edge MV3 extension and pass both automated Playwright verification and real Gemini Web manual testing.
 
-- [ ] Delegate MV3 adapter, content script UI, and popup implementation to Codex CLI (`collab/02-m2-extension-task.md`):
+- [x] Delegate MV3 adapter, content script UI, and popup implementation to Codex CLI (`collab/04-m2-extension-task.md`):
   - `src/adapters/gemini-adapter.ts`: Verified selectors for composer, AI responses, and user query bubbles + native Undo/IME-safe quote insertion.
   - `src/extension/katex-styles.ts`: Local `.woff2` `@font-face` light-DOM injection + Shadow DOM structural KaTeX CSS.
   - `src/extension/quote-button.ts`: Floating Shadow DOM "引用到输入框" button + optional `Ctrl+C` clipboard correction.
   - `src/extension/preview-strip.ts`: Docked Shadow DOM KaTeX live preview bar directly above the send bar (auto-hide when no math, collapsible, IME-safe).
   - `src/extension/user-bubble.ts`: User bubble local KaTeX rendering + one-click "源码 / 渲染" toggle + Voyager coexistence guard (skips existing `.katex`).
   - `src/popup/`: Lightweight settings popup with independent switches.
-- [ ] Automated Playwright offline verification (`tests/e2e/`):
+- [x] Automated Playwright offline verification (`tests/e2e/verify_extension.py`):
   - Realistic offline Gemini mock page with DTFT/FFT `<ol><li>` replies, Quill-like `contenteditable` composer with IME composition + Undo + file upload hooks, and user message bubbles.
   - Load unpacked built `dist/` MV3 extension in local Chromium via Playwright (`D:\AI\tools\Playwright`) and assert all 4 acceptance criteria programmatically + zero console/CSP errors.
 - [ ] Real Gemini Web (`https://gemini.google.com`) manual integration check (Chinese IME, `Ctrl+Z`, image attachment, Enter send, raw prompt verification, user bubble toggle, Voyager coexistence).
-- [ ] Independent Gemini verification + `git commit`.
+- [x] Independent Gemini verification + `git commit`.
 
 ---
 
