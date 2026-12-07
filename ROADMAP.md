@@ -59,14 +59,14 @@
 
 **Goal**: Produce clear visual proof, bilingual documentation, CI/security verification, and package `v0.1.0`.
 
-- [ ] Capture side-by-side comparison screenshots using identical DTFT / FFT regression samples:
+- [x] Capture side-by-side comparison screenshots using identical DTFT / FFT regression samples:
   - Native Gemini vs. Gemini Voyager vs. `math-quote` (selection quoting, docked preview bar, user bubble rendering + source toggle).
-- [ ] Write polished bilingual documentation (`README.md` + `README.en.md`), `LICENSE` (MIT), and `.github/workflows/ci.yml`.
-- [ ] Run full pre-release audit:
+- [x] Write polished bilingual documentation (`README.md` + `README.en.md`), `LICENSE` (MIT), `CHANGELOG.md`, and `.github/workflows/ci.yml`.
+- [x] Run full pre-release audit:
   - `gitleaks git --no-banner -v` (zero secrets across full Git history).
   - `actionlint .github/workflows/ci.yml` (zero workflow errors).
   - `pnpm typecheck`, `pnpm test`, `pnpm build`, Biome check, and Playwright E2E suite.
-- [ ] Package reproducible Chrome/Edge MV3 zip archive (`math-quote-v0.1.0.zip`) with `7za.exe`, tag `v0.1.0`, and commit Milestone 3.
+- [x] Package reproducible Chrome/Edge MV3 zip archive (`release/math-quote-v0.1.0.zip`) with `7za.exe`, tag `v0.1.0`, and commit Milestone 3.
 
 ---
 

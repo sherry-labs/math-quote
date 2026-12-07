@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b64d8" />
+      <stop offset="100%" stop-color="#173d8f" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)" />
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" />
+  <!-- Crisp Sigma symbol -->
+  <path d="M 33 34 H 82 V 47 H 50 L 70 64 L 50 81 H 82 V 94 H 33 V 83 L 54 64 L 33 45 Z" fill="#ffffff" />
+  <!-- Quote mark accent -->
+  <circle cx="95" cy="39" r="7.5" fill="#93c5fd" />
+  <path d="M 102 39 C 102 50 96 56 88 58 L 86 52 C 91 50 94 46 94 42" fill="#93c5fd" />
+</svg>
