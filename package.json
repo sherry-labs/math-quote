@@ -18,6 +18,7 @@
     "katex": "^0.19.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@types/chrome": "^0.3.9",
     "@types/katex": "^0.16.8",
     "@types/node": "^26.6.11",
